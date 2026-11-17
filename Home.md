@@ -1,18 +1,34 @@
-AheadSubs 为 Windows 上的 PotPlayer 和 mpv 提前生成带时间轴的翻译字幕。初次使用可从 [README 的快速开始](https://github.com/cutexx52/AheadSubs#快速开始) 进入。
+# AheadSubs
 
-## 安装与使用
+[English](https://github.com/cutexx52/AheadSubs/wiki/Home) | [简体中文](https://github.com/cutexx52/AheadSubs/wiki/Home.zh-CN)
 
-- [Windows 安装与支持](https://github.com/cutexx52/AheadSubs/blob/main/docs/windows.md) · 安装、更新和适用系统
-- [桌面助手](https://github.com/cutexx52/AheadSubs/blob/main/docs/desktop.md) · 模型下载、托盘与诊断
-- [播放器适配](https://github.com/cutexx52/AheadSubs/blob/main/docs/adapters.md) · PotPlayer 与 mpv 设置
-- [识别与字幕调校](https://github.com/cutexx52/AheadSubs/blob/main/docs/tuning.md) · 停顿分段、翻译上下文和双语字幕
-- [推理与翻译后端](https://github.com/cutexx52/AheadSubs/blob/main/docs/providers.md) · 本地和云端模型配置
-- [性能与设备建议](https://github.com/cutexx52/AheadSubs/blob/main/docs/performance.md) · 并发、预读和测试条件
+**Subtitles prepared ahead of playback, in the language you choose.**
 
-## 开发与维护
+AheadSubs reads upcoming audio, transcribes speech, translates dialogue, and sends timed subtitles back to your player. Run models on your own computer, connect cloud APIs, or combine both—without waiting for a whole video to finish processing.
 
-- [架构与模块边界](https://github.com/cutexx52/AheadSubs/blob/main/docs/architecture.md)
-- [后台 HTTP 协议](https://github.com/cutexx52/AheadSubs/blob/main/docs/server.md)
-- [开发与贡献](https://github.com/cutexx52/AheadSubs/blob/main/docs/contributing.md)
+![AheadSubs workflow: player position drives bounded audio look-ahead, local or cloud transcription and translation, and timed subtitles returned to the player.](https://raw.githubusercontent.com/cutexx52/AheadSubs/main/docs/images/aheadsubs-overview.png)
 
-[主仓库的 docs 目录](https://github.com/cutexx52/AheadSubs/tree/main/docs)保存文档正文。修改正文时请在主仓库提交 Pull Request，让文档与对应的代码变更一同审查。文档新增、重命名或删除时，请同步更新本页的链接。协作者可在 Wiki 页面点击 **Edit**，也可以通过 Git 克隆 Wiki 仓库并推送更新。
+*The player supplies the playhead. AheadSubs processes a bounded window ahead of it and loads subtitles on the original media timeline. The illustration shows the workflow, not a screenshot or a zero-latency guarantee.*
+
+
+[Quick start: local and cloud](https://github.com/cutexx52/AheadSubs/blob/main/README.md) · [Downloads](https://github.com/cutexx52/AheadSubs/releases)
+
+## Documentation
+
+Every repository Markdown page offers an English / Simplified Chinese switch. English is the default entry point.
+
+| Start here | What it covers |
+| --- | --- |
+| [Windows setup](https://github.com/cutexx52/AheadSubs/blob/main/docs/windows.md) | Downloads, packages, installation and supported systems |
+| [Desktop guide](https://github.com/cutexx52/AheadSubs/blob/main/docs/desktop.md) | Models, credentials, tray controls and diagnostics |
+| [Subtitle tuning](https://github.com/cutexx52/AheadSubs/blob/main/docs/tuning.md) | Recognition, boundaries, look-ahead and bilingual display |
+| [Providers](https://github.com/cutexx52/AheadSubs/blob/main/docs/providers.md) | Local/cloud choices, authorization and provider contracts |
+| [Agent / CLI integrations](https://github.com/cutexx52/AheadSubs/blob/main/docs/automation.md) | MCP setup, text translation, whole-file SRT and automation |
+| [Player integrations](https://github.com/cutexx52/AheadSubs/blob/main/docs/adapters.md) | PotPlayer, mpv and new adapters |
+| [HTTP protocol](https://github.com/cutexx52/AheadSubs/blob/main/docs/server.md) / [Architecture](https://github.com/cutexx52/AheadSubs/blob/main/docs/architecture.md) | APIs, sessions, timeline and module boundaries |
+| [Contributing](https://github.com/cutexx52/AheadSubs/blob/main/docs/contributing.md) | Development, tests and Agent PR-to-merge workflow |
+| [Releases and budget](https://github.com/cutexx52/AheadSubs/blob/main/docs/releases.md) | Automatic previews, build verification and cost controls |
+| [Performance and devices](https://github.com/cutexx52/AheadSubs/blob/main/docs/performance.md) | Measurements and validation limits |
+| [Windows packaging](https://github.com/cutexx52/AheadSubs/blob/main/packaging/README.md) | Builds and installation verification |
+
+This Wiki is navigation only; maintained content is reviewed through PRs in the main repository. Check both Wiki editions when adding, moving or removing documentation; text-bearing images must match the page language.
